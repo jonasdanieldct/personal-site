@@ -32,6 +32,20 @@ Search `index.html` for `PLACEHOLDER`. Items with a dashed orange outline in the
 
 When everything is filled in, delete the "Placeholders" block in `styles.css`.
 
-## Deploying to AWS (later)
+## Deploying to AWS
 
-The site is fully static, so it can be hosted on **S3 + CloudFront** (HTTPS, custom domain through Route 53 + ACM). Upload these three files and any `images/` to the bucket.
+Hosting is **S3 (private) + CloudFront (Origin Access Control) + ACM + Route 53** for `jonasdaniel.com`, with `www.jonasdaniel.com` redirecting to the apex. Everything is defined in `infra/site.yaml` (CloudFormation, deployed in `us-east-1` because CloudFront needs its certificate there).
+
+One-time infrastructure setup (creates the bucket, certificate, distribution and DNS records; certificate validation takes about 5 to 30 minutes):
+
+```powershell
+aws cloudformation deploy --stack-name personal-site --template-file infra/site.yaml --region us-east-1 --profile <profile>
+```
+
+Publish or update the site (uploads only `index.html`, `styles.css`, `script.js`, plus `images/` and `resume.pdf` if present, then invalidates the CloudFront cache):
+
+```powershell
+.\deploy.ps1 -Profile <profile>
+```
+
+The profile needs CloudFormation, S3, CloudFront, ACM and Route 53 permissions in account 590183732733.
