@@ -34,12 +34,15 @@ When everything is filled in, delete the "Placeholders" block in `styles.css`.
 
 ## Deploying to AWS
 
-Hosting is **S3 (private) + CloudFront (Origin Access Control) + ACM + Route 53** for `jonasdaniel.com`, with `www.jonasdaniel.com` redirecting to the apex. Everything is defined in `infra/site.yaml` (CloudFormation, deployed in `us-east-1` because CloudFront needs its certificate there).
+Hosting is **S3 (private) + CloudFront (Origin Access Control) + Route 53** for `jonasdaniel.com`, with `www.jonasdaniel.com` redirecting to the apex. The infrastructure is defined in `infra/site.yaml` (CloudFormation, deployed in `us-east-1`).
 
-One-time infrastructure setup (creates the bucket, certificate, distribution and DNS records; certificate validation takes about 5 to 30 minutes):
+The TLS certificate is managed outside the stack: an ACM certificate in **us-east-1** (CloudFront only accepts certificates from that region) for `jonasdaniel.com` and `www.jonasdaniel.com`, DNS-validated in Route 53. It must be ISSUED before deploying.
+
+One-time infrastructure setup (creates the bucket, distribution and DNS records):
 
 ```powershell
-aws cloudformation deploy --stack-name personal-site --template-file infra/site.yaml --region us-east-1 --profile <profile>
+aws cloudformation deploy --stack-name personal-site --template-file infra/site.yaml --region us-east-1 --profile <profile> `
+  --parameter-overrides CertificateArn=<us-east-1 ACM certificate ARN>
 ```
 
 Publish or update the site (uploads only `index.html`, `styles.css`, `script.js`, plus `images/` and `resume.pdf` if present, then invalidates the CloudFront cache):
@@ -48,4 +51,4 @@ Publish or update the site (uploads only `index.html`, `styles.css`, `script.js`
 .\deploy.ps1 -Profile <profile>
 ```
 
-The profile needs CloudFormation, S3, CloudFront, ACM and Route 53 permissions in account 590183732733.
+The profile needs CloudFormation, S3, CloudFront and Route 53 permissions in account 590183732733.

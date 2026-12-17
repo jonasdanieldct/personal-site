@@ -1,8 +1,8 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  Static personal site: private S3 bucket + CloudFront (OAC) + ACM cert +
-  Route 53 records for the apex domain and www (www redirects to apex).
-  Deploy in us-east-1 (CloudFront requires its ACM certificate there).
+  Static personal site: private S3 bucket + CloudFront (OAC) + Route 53
+  records for the apex domain and www (www redirects to apex). Uses an
+  existing ACM certificate, which must be in us-east-1 for CloudFront.
 
 Parameters:
   DomainName:
@@ -11,6 +11,12 @@ Parameters:
   HostedZoneId:
     Type: AWS::Route53::HostedZone::Id
     Default: Z09733301N1YHOSG4ABIK
+  CertificateArn:
+    Type: String
+    AllowedPattern: "arn:aws:acm:us-east-1:[0-9]{12}:certificate/.+"
+    Description: >-
+      ARN of an ISSUED ACM certificate in us-east-1 covering the domain and
+      www (requested outside this stack).
 
 Resources:
   SiteBucket:
@@ -34,21 +40,6 @@ Resources:
         - { Key: Project, Value: personal-site }
         - { Key: Environment, Value: production }
         - { Key: Owner, Value: jonasdaniel }
-
-  Certificate:
-    Type: AWS::CertificateManager::Certificate
-    Properties:
-      DomainName: !Ref DomainName
-      SubjectAlternativeNames:
-        - !Sub "www.${DomainName}"
-      ValidationMethod: DNS
-      DomainValidationOptions:
-        - DomainName: !Ref DomainName
-          HostedZoneId: !Ref HostedZoneId
-        - DomainName: !Sub "www.${DomainName}"
-          HostedZoneId: !Ref HostedZoneId
-      Tags:
-        - { Key: Project, Value: personal-site }
 
   OriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
@@ -111,7 +102,7 @@ Resources:
         IPV6Enabled: true
         PriceClass: PriceClass_100
         ViewerCertificate:
-          AcmCertificateArn: !Ref Certificate
+          AcmCertificateArn: !Ref CertificateArn
           SslSupportMethod: sni-only
           MinimumProtocolVersion: TLSv1.2_2021
         Origins:
