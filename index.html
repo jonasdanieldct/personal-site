@@ -124,18 +124,40 @@
             <path d="M120 204 L186 206" stroke="#1e293b" stroke-width="20" stroke-linecap="round"/>
             <path d="M186 206 L190 280" stroke="#1e293b" stroke-width="17" stroke-linecap="round"/>
             <path d="M182 290 Q182 280 194 280 L206 282 Q212 290 206 292 L184 292 Z" fill="#0b0b1a"/>
-            <!-- torso leaning forward (sweater) -->
-            <path d="M124 194 L182 156" stroke="#38bdf8" stroke-width="36" stroke-linecap="round"/>
+            <!-- back half of the body (rises and slumps as one piece, pivoting at the hips) -->
+            <g class="rise">
+              <!-- far arm, stretched up (hidden while asleep) -->
+              <g class="arm arm-far">
+                <path d="M186 158 L246 158" stroke="#0ea5e9" stroke-width="15" stroke-linecap="round"/>
+                <circle cx="250" cy="158" r="7" fill="#f2b8a0"/>
+              </g>
+              <!-- torso leaning forward (sweater) -->
+              <path d="M124 194 L182 156" stroke="#38bdf8" stroke-width="36" stroke-linecap="round"/>
+            </g>
             <!-- far arm folded on the desk -->
-            <path d="M186 158 L206 168 L254 166" stroke="#0ea5e9" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- head resting on the arms -->
-            <circle cx="226" cy="146" r="20" fill="#f2b8a0"/>
-            <path d="M206 150 Q200 124 224 122 Q244 122 246 136 Q232 130 222 134 Q212 140 214 156 Z" fill="#1e293b"/>
-            <path d="M230 146 q5 4 10 0" stroke="#1e293b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <circle cx="238" cy="154" r="2.4" fill="#e89a86"/>
+            <path class="folded" d="M186 158 L206 168 L254 166" stroke="#0ea5e9" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- head and near arm (same motion as the body) -->
+            <g class="rise">
+              <g class="head">
+                <!-- head resting on the arms -->
+                <circle cx="226" cy="146" r="20" fill="#f2b8a0"/>
+                <path d="M206 150 Q200 124 224 122 Q244 122 246 136 Q232 130 222 134 Q212 140 214 156 Z" fill="#1e293b"/>
+                <path d="M230 146 q5 4 10 0" stroke="#1e293b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <circle cx="238" cy="154" r="2.4" fill="#e89a86"/>
+                <!-- yawning mouth (only visible during the yawn) -->
+                <ellipse class="yawn" cx="233" cy="161" rx="4" ry="5.5" fill="#7f1d1d"/>
+              </g>
+              <!-- near arm, stretched up (hidden while asleep) -->
+              <g class="arm arm-near">
+                <path d="M178 162 L238 162" stroke="#38bdf8" stroke-width="15" stroke-linecap="round"/>
+                <circle cx="242" cy="162" r="7" fill="#f2b8a0"/>
+              </g>
+            </g>
             <!-- near arm draped over, hand on desk -->
-            <path d="M178 162 L204 172 L250 172" stroke="#38bdf8" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="258" cy="171" r="7" fill="#f2b8a0"/>
+            <g class="folded">
+              <path d="M178 162 L204 172 L250 172" stroke="#38bdf8" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="258" cy="171" r="7" fill="#f2b8a0"/>
+            </g>
 
             <!-- Zzz -->
             <g class="zzz" fill="#0284c7" font-family="Poppins, sans-serif" font-weight="700">

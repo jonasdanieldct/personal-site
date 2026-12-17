@@ -75,6 +75,64 @@ a:hover { text-decoration: underline; }
 .zzz text { opacity: 0; animation: zfloat 3s ease-in-out infinite; transform-box: fill-box; }
 .zzz text:nth-child(2) { animation-delay: 1s; }
 .zzz text:nth-child(3) { animation-delay: 2s; }
+/* Wake-up, yawn and stretch (one 10s loop, mostly asleep) */
+.rise, .head, .arm, .yawn { transform-box: view-box; animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.rise { transform-origin: 124px 194px; animation-name: body-rise; }
+.head { transform-origin: 226px 146px; animation-name: head-tilt; }
+.arm { opacity: 0; }
+.arm-far { transform-origin: 186px 158px; --a-up: -38deg; }
+.arm-near { transform-origin: 178px 162px; --a-up: -50deg; }
+.arm-far { animation-name: arm-stretch-far; }
+.arm-near { animation-name: arm-stretch-near; }
+.yawn { transform-box: fill-box; transform-origin: center; transform: scale(0); animation-name: yawn-open; }
+.folded { animation: folded-fade 10s ease-in-out infinite; }
+.zzz { animation: zzz-fade 10s ease-in-out infinite; }
+@keyframes body-rise {
+  0%, 60% { transform: rotate(0); }
+  68%     { transform: rotate(-52deg); }
+  80%     { transform: rotate(-56deg); }
+  87%     { transform: rotate(-52deg); }
+  94%, 100% { transform: rotate(0); }
+}
+@keyframes head-tilt {
+  0%, 66% { transform: none; }
+  72%, 80% { transform: translate(-8px, 2px) rotate(-14deg); }
+  87%     { transform: translate(-8px, 2px) rotate(0); }
+  94%, 100% { transform: none; }
+}
+@keyframes arm-stretch-far {
+  0%, 61% { opacity: 0; transform: rotate(10deg); }
+  64%     { opacity: 1; transform: rotate(10deg); }
+  68%     { transform: rotate(100deg); }
+  75%, 80% { transform: rotate(-38deg); }
+  87%     { transform: rotate(95deg); }
+  91%     { opacity: 1; }
+  93%, 100% { opacity: 0; transform: rotate(10deg); }
+}
+@keyframes arm-stretch-near {
+  0%, 61% { opacity: 0; transform: rotate(14deg); }
+  64%     { opacity: 1; transform: rotate(14deg); }
+  68%     { transform: rotate(105deg); }
+  75%, 80% { transform: rotate(-50deg); }
+  87%     { transform: rotate(100deg); }
+  91%     { opacity: 1; }
+  93%, 100% { opacity: 0; transform: rotate(14deg); }
+}
+@keyframes yawn-open {
+  0%, 69% { transform: scale(0); }
+  73%, 79% { transform: scale(1); }
+  84%, 100% { transform: scale(0); }
+}
+@keyframes folded-fade {
+  0%, 61% { opacity: 1; }
+  64%, 91% { opacity: 0; }
+  93%, 100% { opacity: 1; }
+}
+@keyframes zzz-fade {
+  0%, 57% { opacity: 1; }
+  61%, 94% { opacity: 0; }
+  99%, 100% { opacity: 1; }
+}
 /* Monitor screensaver */
 .moon { animation: moon-float 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes moon-float {
@@ -213,6 +271,7 @@ a:hover { text-decoration: underline; }
   html { scroll-behavior: auto; }
   .code-lines rect { animation: none; }
   .zzz text { animation: none; opacity: 1; }
+  .zzz, .rise, .head, .arm, .yawn, .folded { animation: none; }
   .moon, .stars circle, .moon-glow { animation: none; }
   .shooting-star { animation: none; opacity: 0; }
 }
